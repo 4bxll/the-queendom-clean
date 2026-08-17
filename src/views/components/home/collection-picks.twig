@@ -1,0 +1,34 @@
+{#
+  THE QUEENDOM — "اختيارات الكولكشن" 3-image editorial grid.
+  Registered in twilight.json as home.collection-picks. `picks` is a
+  "collection" field, so the merchant can add/reorder/edit each of
+  the 3 cards from the Partners Portal instead of editing code.
+#}
+
+{% set fallback_picks = [
+  { number: '01', label: 'إطلالة الكولكشن', image_default: 'images/home/pick-1-default.webp' | asset, image_hover: 'images/home/pick-1-hover.webp' | asset, link: '' },
+  { number: '02', label: 'تفاصيل الكولكشن',  image_default: 'images/home/pick-2-default.webp' | asset, image_hover: 'images/home/pick-2-hover.webp' | asset, link: '' },
+  { number: '03', label: 'لمسات الكولكشن',   image_default: 'images/home/pick-3-default.webp' | asset, image_hover: 'images/home/pick-3-hover.webp' | asset, link: '' }
+] %}
+
+<section id="qdm-collection-picks" class="qdm-picks">
+  <div class="qdm-picks__head">
+    <h2>{{ title | default('اختيارات الكولكشن') }}</h2>
+    <p>{{ subtitle | default('عبايات مختارة من هذا الكولكشن بأناقة واضحة وتفاصيل هادئة تعكس لمسة كويندوم في كل إطلالة.') }}</p>
+  </div>
+
+  <div class="qdm-picks__grid">
+    {% for pick in (picks is defined and picks|length > 0) ? picks : fallback_picks %}
+      <a class="qdm-pick" href="{{ pick.link ? (pick.link | url) : ('/products' | url) }}">
+        <img class="qdm-pick__default" src="{{ pick.image_default }}" alt="{{ pick.label }}" loading="lazy">
+        {% if pick.image_hover %}
+          <img class="qdm-pick__hover" src="{{ pick.image_hover }}" alt="" loading="lazy">
+        {% endif %}
+        <div class="qdm-pick__copy">
+          <small>{{ pick.number }}</small>
+          <strong>{{ pick.label }}</strong>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

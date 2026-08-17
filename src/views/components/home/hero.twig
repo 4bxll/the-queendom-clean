@@ -1,0 +1,40 @@
+{#
+  THE QUEENDOM — Hero / "New Collection" home component
+  Registered in twilight.json as home.hero, so the merchant can edit
+  the text/images/link from Salla Partners Portal without touching code.
+
+  ⚠️ Field variable names (eyebrow, title, cta_text, cta_link,
+  image_default, image_hover) match the field "id"s declared in
+  twilight.json. This is the standard Twilight custom-component
+  pattern; if your CLI-scaffolded project exposes them under a
+  different variable (e.g. nested under `component.fields`), adjust
+  the variable names here to match — the design/markup stays the same.
+#}
+
+<section id="qdm-home-hero" class="qdm-hero">
+  <div class="qdm-hero__bg qdm-hero__bg--default" style="background-image:url('{{ image_default | default('images/home/hero-default.webp' | asset) }}')"></div>
+  {% if image_hover %}
+    <div class="qdm-hero__bg qdm-hero__bg--hover" style="background-image:url('{{ image_hover }}')"></div>
+  {% endif %}
+
+  <img class="qdm-hero__img qdm-hero__img--default"
+       src="{{ image_default | default('images/home/hero-default.webp' | asset) }}"
+       alt="{{ title | default('الكولكشن الجديد') }}"
+       loading="eager" fetchpriority="high">
+
+  {% if image_hover %}
+    <img class="qdm-hero__img qdm-hero__img--hover"
+         src="{{ image_hover | default('images/home/hero-hover.jpg' | asset) }}"
+         alt="" loading="lazy">
+  {% endif %}
+
+  <div class="qdm-hero__overlay"></div>
+
+  <div class="qdm-hero__copy">
+    <small>{{ eyebrow | default('كويندوم') }}</small>
+    <h1>{{ title | default('الكولكشن الجديد') }}</h1>
+    <a class="qdm-hero__cta" href="{{ cta_link ? (cta_link | url) : ('/products' | url) }}">
+      {{ cta_text | default('اكتشفي الكولكشن') }}
+    </a>
+  </div>
+</section>

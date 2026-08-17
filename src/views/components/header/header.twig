@@ -1,73 +1,59 @@
 {#
-| Variable         | Type    | Description                     |
-|------------------|---------|---------------------------------|
-| cart             | object  |                                 |
-| cart.items_count | int     |                                 |
-| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+  THE QUEENDOM — Header component
+  ------------------------------------------------------------------
+  Replaces the old JS DOM-manipulation header (delete + rebuild on
+  every page load) with a real Twig component. Nothing here is
+  injected after the page renders — this IS the header.
+
+  ⚠️ ONE THING TO VERIFY: the top meta bar (English | Saudi Riyal |
+  email) is native Salla language/currency-switcher functionality.
+  I did not fabricate its markup. When you run `salla theme create`,
+  copy the language/currency switcher block from the official
+  header.twig / topbar partial that ships with Theme Raed into the
+  `qdm-header__topbar` region below, then only add the
+  `qdm-header__topbar` class around it for styling. Everything else
+  in this file (logo, icons, cart, account) is safe to use as-is.
 #}
-{% set important_links = theme.settings.get('important_links') %}
-<header data-testid="store-header" class="store-header">
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
-      <div class="flex-1 flex items-center gap-2">
-          {# Footer Menu #}
-          {% if important_links %}
-            <salla-menu data-testid="store-header-topnav" source="footer" topnav></salla-menu>
-          {% endif %}
 
-          {# Language & Currency Component #}
-          <div class="header-buttons">
-              {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-                  <salla-localization-modal data-testid="store-header-localization" show-trigger></salla-localization-modal>
-              {% endif %}
-          </div>
-
-          {# Scopes | Branches #}
-          {% if store.scope %}
-              <button class="btn--rounded-gray"
-                      onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
-                  <i class="sicon-location rtl:ml-1 ltr:mr-1"></i> {{ store.scope.name }}
-              </button>
-          {% endif %}
-
-          {# Search bar #}
-          <div class="header-search flex-1">
-            <salla-search data-testid="store-header-search" inline oval height="36"></salla-search>
-          </div>
-      </div>
-
-      <salla-contacts data-testid="store-header-contacts" is-header></salla-contacts>
-    </div>
+<header class="qdm-header header" id="header">
+  <div class="qdm-header__topbar">
+    {# --- native language / currency / email switcher goes here ---
+       keep whatever Theme Raed ships (often something like
+       {% include 'components.header.topbar' %} or similar) and just
+       wrap it with class="qdm-header__topbar" for the styling above. #}
+    <span>{{ store.email }}</span>
   </div>
 
-  {# Main Nav #}
-  <div id="mainnav" class="main-nav-container shadow-default bg-white flex items-center">
-      <div class="inner bg-inherit w-full">
-          <div class="container">
-              <div class="flex items-stretch justify-between relative">
-                  <div class="flex items-center">
-                      <a data-testid="store-header-mobile-toggle" class="lg:hidden mburger mburger--collapse leading-none rtl:ml-4 ltr:mr-4" href="#mobile-menu" aria-label="Open-menu">
-                        <i class="sicon-menu text-primary text-2xl"></i>
-                      </a>
-                      <a data-testid="store-header-logo" class="navbar-brand" href="{{ store.url }}">
-                          <img fetchpriority="high" width="100%" height="100%" loading="eager" src="{{ store.logo|cdn(175) }}" alt="{{ store.name }} logo">
-                          {% if is_page('index') %}
-                            <h1 class="sr-only">{{ store.name }}</h1>
-                          {% else %}
-                            <h2 class="sr-only">{{ store.name }}</h2>
-                          {% endif %}
-                      </a>
-                      <custom-main-menu></custom-main-menu>
-                  </div>
-                  <div class="flex items-center justify-end my-2.5">
-                      <salla-user-menu data-testid="store-header-user-menu" avatar-only show-header show-trigger></salla-user-menu>
-                      <salla-cart-summary data-testid="store-header-cart" class="ml-4 rtl:ml-[unset] rtl:mr-4">
-                        <i slot="icon" class="header-btn__icon icon sicon-shopping-bag"></i>
-                      </salla-cart-summary>
-                  </div>
-              </div>
-          </div>
-      </div>
+  <div class="qdm-header__main">
+    <div class="qdm-header__icons">
+      {# Search: plain native GET form to Salla's search route — no JS #}
+      <a href="{{ '/search' | url }}" aria-label="{{ 'search' | trans | default('بحث') }}">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+
+      {# Account: native Salla customer routes, styled as a single line icon #}
+      <a href="{{ customer ? ('customer' | url) : ('customer/login' | url) }}"
+         aria-label="{{ 'my_account' | trans | default('حسابي') }}">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+
+      {# Cart: native Salla web component (documented) #}
+      <salla-cart-summary></salla-cart-summary>
+    </div>
+
+    <a href="{{ '/' | url }}" class="qdm-header__logo" aria-label="{{ store.name }}">
+      {% if theme.settings.logo %}
+        <img src="{{ theme.settings.logo }}" alt="{{ store.name }}" width="160" height="42" loading="eager">
+      {% else %}
+        <img src="{{ 'images/logo.svg' | asset }}" alt="{{ store.name }}" width="160" height="42" loading="eager">
+      {% endif %}
+    </a>
+
+    {# empty spacer so logo stays perfectly centered against the icon cluster width #}
+    <div class="qdm-header__icons" style="visibility:hidden" aria-hidden="true">
+      <span style="width:19px"></span>
+      <span style="width:19px"></span>
+      <span style="width:19px"></span>
+    </div>
   </div>
 </header>

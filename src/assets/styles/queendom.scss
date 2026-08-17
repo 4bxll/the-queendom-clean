@@ -1,0 +1,510 @@
+/* ==========================================================================
+   THE QUEENDOM — Twilight theme stylesheet
+   Rebuilt clean. No !important layering, no patch-on-patch history.
+   Design tokens are the same values used in the previous custom CSS,
+   kept because they ARE the store's established visual identity.
+   ========================================================================== */
+
+:root {
+  --qdm-bg: #f5f1ec;
+  --qdm-ink: #111111;
+  --qdm-muted: #746d66;
+  --qdm-line: rgba(17, 17, 17, 0.12);
+  --qdm-footer-bg: #101010;
+  --qdm-footer-ink: rgba(255, 255, 255, 0.92);
+  --qdm-footer-muted: rgba(255, 255, 255, 0.6);
+  --qdm-radius: 0px; /* the design is intentionally boxless / sharp-edged */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--qdm-bg);
+  color: var(--qdm-ink);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER
+   -------------------------------------------------------------------------- */
+
+.qdm-header {
+  background: var(--qdm-bg);
+  border: 0;
+}
+
+.qdm-header__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--qdm-ink);
+}
+
+.qdm-header__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 14px 20px 22px;
+}
+
+.qdm-header__icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.qdm-header__icons a,
+.qdm-header__icons salla-cart-summary {
+  color: var(--qdm-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qdm-header__icons svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.qdm-header__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+}
+
+.qdm-header__logo img {
+  height: 42px;
+  width: auto;
+}
+
+.qdm-header.is-stuck {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(245, 241, 236, 0.96);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--qdm-line);
+}
+
+/* --------------------------------------------------------------------------
+   HERO
+   -------------------------------------------------------------------------- */
+
+.qdm-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 88vh, 940px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #ddd7d2;
+}
+
+.qdm-hero__bg {
+  position: absolute;
+  inset: -24px;
+  z-index: -5;
+  background-size: cover;
+  background-position: center 27%;
+  filter: blur(11px);
+  transform: scale(1.04);
+  opacity: 0.94;
+  transition: opacity 0.38s ease;
+}
+
+.qdm-hero__bg--hover {
+  opacity: 0;
+}
+
+.qdm-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transition: opacity 0.38s ease;
+}
+
+.qdm-hero__img--hover {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .qdm-hero:hover .qdm-hero__img--default,
+  .qdm-hero:hover .qdm-hero__bg--default {
+    opacity: 0;
+  }
+  .qdm-hero:hover .qdm-hero__img--hover {
+    opacity: 1;
+  }
+  .qdm-hero:hover .qdm-hero__bg--hover {
+    opacity: 0.94;
+  }
+}
+
+.qdm-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.05) 38%, transparent 61%);
+}
+
+.qdm-hero__copy {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  width: min(660px, calc(100% - 40px));
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.qdm-hero__copy small {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.qdm-hero__copy h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 3.35vw, 55px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.qdm-hero__cta {
+  position: relative;
+  display: inline-block;
+  padding: 6px 2px 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qdm-hero__cta::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   COLLECTION PICKS
+   -------------------------------------------------------------------------- */
+
+.qdm-picks {
+  width: min(1480px, calc(100% - 64px));
+  margin-inline: auto;
+  padding: 72px 0 96px;
+}
+
+.qdm-picks__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 38px;
+  margin-bottom: 42px;
+}
+
+.qdm-picks__head h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.qdm-picks__head p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--qdm-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.qdm-picks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.qdm-pick {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--qdm-bg);
+  color: #fff;
+}
+
+.qdm-pick img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 0.34s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.qdm-pick__hover {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .qdm-pick:hover .qdm-pick__default {
+    opacity: 0;
+    transform: scale(1.008);
+  }
+  .qdm-pick:hover .qdm-pick__hover {
+    opacity: 1;
+    transform: scale(1.008);
+  }
+}
+
+.qdm-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.34), transparent 52%);
+}
+
+.qdm-pick__copy {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 20px;
+  bottom: 18px;
+}
+
+.qdm-pick__copy small {
+  display: block;
+  margin-bottom: 7px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+}
+
+.qdm-pick__copy strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .qdm-picks__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCT CARD
+   -------------------------------------------------------------------------- */
+
+.qdm-card {
+  transition: transform 0.3s ease;
+}
+
+.qdm-card:hover {
+  transform: translateY(-3px);
+}
+
+.qdm-card__visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--qdm-bg);
+}
+
+.qdm-card__visual a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qdm-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  /* blends white studio backgrounds into the beige page */
+  mix-blend-mode: multiply;
+}
+
+.qdm-card__img--hover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  .qdm-card__visual:hover .qdm-card__img--hover {
+    opacity: 1;
+  }
+}
+
+.qdm-card__body {
+  padding-top: 12px;
+  text-align: center;
+}
+
+.qdm-card__title {
+  font-size: 13px;
+  color: var(--qdm-ink);
+}
+
+.qdm-card__price {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--qdm-ink);
+}
+
+.qdm-card__add {
+  margin-top: 8px;
+  color: var(--qdm-ink);
+  border-color: var(--qdm-ink);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .qdm-card .qdm-card__add {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(7px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .qdm-card:hover .qdm-card__add,
+  .qdm-card:focus-within .qdm-card__add {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    max-height: 70px;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none) {
+  .qdm-card__add {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+
+.qdm-footer {
+  background: var(--qdm-footer-bg);
+  color: var(--qdm-footer-ink);
+}
+
+.qdm-footer a {
+  color: var(--qdm-footer-ink);
+  text-decoration: none;
+}
+
+.qdm-footer__legal {
+  width: min(1400px, calc(100% - 42px));
+  margin-inline: auto;
+  padding: 24px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--qdm-footer-muted);
+}
+
+.qdm-footer__legal strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.qdm-footer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  margin: 10px auto 15px;
+}
+
+.qdm-footer__logo img {
+  height: 44px;
+  width: auto;
+  /* white/dark-ink logo becomes visible on the black footer */
+  filter: grayscale(1) invert(1) contrast(1.55);
+}
+
+.qdm-footer__contact {
+  width: min(1400px, calc(100% - 42px));
+  margin-inline: auto;
+  padding: 12px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 17px;
+}
+
+.qdm-footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  direction: ltr;
+}
+
+.qdm-footer__email svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #fff;
+}
+
+.qdm-footer__social {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.qdm-footer__social svg,
+.qdm-footer__social img {
+  max-width: 18px;
+  max-height: 18px;
+}

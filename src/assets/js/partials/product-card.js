@@ -85,19 +85,19 @@ class ProductCard extends HTMLElement {
   getProductPrice() {
     let price = '';
     if (this.product.is_on_sale) {
-      price = `<div class="s-product-card-sale-price">
+      price = `<div class="s-product-card-sale-price qdm-card__price">
                 <h4>${this.getPriceFormat(this.product.sale_price)}</h4>
                 <span>${this.getPriceFormat(this.product?.regular_price)}</span>
               </div>`;
     }
     else if (this.product.starting_price) {
-      price = `<div class="s-product-card-starting-price">
+      price = `<div class="s-product-card-starting-price qdm-card__price">
                   <p>${this.startingPrice}</p>
                   <h4> ${this.getPriceFormat(this.product?.starting_price)} </h4>
               </div>`
     }
     else{
-      price = `<h4 class="s-product-card-price">${this.getPriceFormat(this.product?.price)}</h4>`
+      price = `<h4 class="s-product-card-price qdm-card__price">${this.getPriceFormat(this.product?.price)}</h4>`
     }
 
     return price;
@@ -171,8 +171,24 @@ class ProductCard extends HTMLElement {
     .replace(/>/g, "&gt;");
   }
 
+  getSecondImageUrl() {
+    const images = this.product?.images;
+
+    if (!Array.isArray(images) || images.length < 2) {
+      return '';
+    }
+
+    const second = images[1];
+
+    if (typeof second === 'string') {
+      return second;
+    }
+
+    return second?.url || second?.image?.url || '';
+  }
+
   render(){
-    this.classList.add('s-product-card-entry'); 
+    this.classList.add('s-product-card-entry', 'qdm-card'); 
     this.setAttribute('id', this.product.id);
     !this.horizontal && !this.fullImage && !this.minimal? this.classList.add('s-product-card-vertical') : '';
     this.horizontal && !this.fullImage && !this.minimal? this.classList.add('s-product-card-horizontal') : '';
@@ -187,11 +203,14 @@ class ProductCard extends HTMLElement {
     this.effectiveStatus = (this.product.is_out_of_stock && window.notify_when_available_in_card && !['donating', 'financial_support'].includes(this.product?.type))
       ? 'out-and-notify'
       : this.product.status;
+
+    const secondImageUrl = this.getSecondImageUrl();
+
       this.innerHTML = `
-        <div class="${!this.fullImage ? 's-product-card-image' : 's-product-card-image-full'}">
+        <div class="${!this.fullImage ? 's-product-card-image qdm-card__visual' : 's-product-card-image-full qdm-card__visual'}">
           <a href="${this.product?.url}" aria-label="${this.escapeHTML(this.product?.image?.alt || this.product.name)}">
            <img 
-              class="s-product-card-image-${salla.url.is_placeholder(this.product?.image?.url)
+              class="qdm-card__img s-product-card-image-${salla.url.is_placeholder(this.product?.image?.url)
                 ? 'contain'
                 : this.fitImageHeight
                 ? this.fitImageHeight
@@ -200,6 +219,15 @@ class ProductCard extends HTMLElement {
               alt="${this.escapeHTML(this.product?.image?.alt || this.product.name)}"
               loading="lazy"
             />
+            ${secondImageUrl ? `
+              <img
+                class="qdm-card__img qdm-card__img--hover"
+                src="${secondImageUrl}"
+                alt=""
+                loading="lazy"
+                aria-hidden="true"
+              />
+            ` : ''}
             ${!this.fullImage && !this.minimal ? this.getProductBadge() : ''}
           </a>
           ${this.fullImage ? `<a href="${this.product?.url}" aria-label=${this.product.name} class="s-product-card-overlay"></a>`:''}
@@ -217,7 +245,7 @@ class ProductCard extends HTMLElement {
             </salla-button>` : ``
           }
         </div>
-        <div class="s-product-card-content">
+        <div class="s-product-card-content qdm-card__body">
           ${this.isSpecial && this.product?.quantity ?
             `<div class="s-product-card-content-pie">
               <span>
@@ -233,7 +261,7 @@ class ProductCard extends HTMLElement {
 
           <div class="s-product-card-content-main ${this.isSpecial ? 's-product-card-content-extra-padding' : ''}">
             <h3 class="s-product-card-content-title">
-              <a href="${this.product?.url}">${this.product?.name}</a>
+              <a class="qdm-card__title" href="${this.product?.url}">${this.product?.name}</a>
             </h3>
 
             ${this.product?.subtitle && !this.minimal ?
@@ -276,7 +304,7 @@ class ProductCard extends HTMLElement {
 
           ${!this.hideAddBtn ?
             `<div class="s-product-card-content-footer gap-2">
-              <salla-add-product-button fill="outline" width="wide"
+              <salla-add-product-button class="qdm-card__add" fill="outline" width="wide"
                 product-id="${this.product.id}"
                 product-status="${this.effectiveStatus}"
                 product-type="${this.product.type}">
