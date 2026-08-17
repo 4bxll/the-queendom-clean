@@ -273,6 +273,137 @@
     ],
     "components": [
         {
+            "key": "6dc5851f-ff99-4a0f-900e-7d52f021a6bd",
+            "title": {
+                "ar": "الكولكشن الجديد (Hero)",
+                "en": "New Collection Hero"
+            },
+            "icon": "sicon-image-carousel",
+            "path": "home.hero",
+            "fields": [
+                {
+                    "id": "eyebrow",
+                    "type": "string",
+                    "format": "text",
+                    "label": "النص الصغير فوق العنوان",
+                    "required": false,
+                    "value": "كويندوم"
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "required": false,
+                    "value": "الكولكشن الجديد"
+                },
+                {
+                    "id": "cta_text",
+                    "type": "string",
+                    "format": "text",
+                    "label": "نص الزر",
+                    "required": false,
+                    "value": "اكتشفي الكولكشن"
+                },
+                {
+                    "id": "cta_link",
+                    "type": "string",
+                    "format": "text",
+                    "label": "رابط الزر",
+                    "required": false,
+                    "value": ""
+                },
+                {
+                    "id": "image_default",
+                    "type": "string",
+                    "format": "image",
+                    "label": "الصورة الأساسية",
+                    "required": false
+                },
+                {
+                    "id": "image_hover",
+                    "type": "string",
+                    "format": "image",
+                    "label": "صورة Hover (اختياري)",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "key": "2cc094aa-1ad1-4b1f-a0f3-79f24ffb45f5",
+            "title": {
+                "ar": "اختيارات الكولكشن (3 صور)",
+                "en": "Collection Picks (3 images)"
+            },
+            "icon": "sicon-image",
+            "path": "home.collection-picks",
+            "fields": [
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان",
+                    "required": false,
+                    "value": "اختيارات الكولكشن"
+                },
+                {
+                    "id": "subtitle",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "النص الفرعي",
+                    "required": false,
+                    "value": "عبايات مختارة من هذا الكولكشن بأناقة واضحة وتفاصيل هادئة تعكس لمسة كويندوم في كل إطلالة."
+                },
+                {
+                    "id": "picks",
+                    "type": "collection",
+                    "format": "collection",
+                    "label": "الصور الثلاث",
+                    "item_label": "اختيار",
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 3,
+                    "fields": [
+                        {
+                            "id": "number",
+                            "type": "string",
+                            "format": "text",
+                            "label": "الرقم",
+                            "required": false
+                        },
+                        {
+                            "id": "label",
+                            "type": "string",
+                            "format": "text",
+                            "label": "التسمية",
+                            "required": false
+                        },
+                        {
+                            "id": "image_default",
+                            "type": "string",
+                            "format": "image",
+                            "label": "الصورة",
+                            "required": false
+                        },
+                        {
+                            "id": "image_hover",
+                            "type": "string",
+                            "format": "image",
+                            "label": "صورة Hover (اختياري)",
+                            "required": false
+                        },
+                        {
+                            "id": "link",
+                            "type": "string",
+                            "format": "text",
+                            "label": "الرابط (اختياري)",
+                            "required": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
             "title": {
                 "en": "Enhances Animated Images",
