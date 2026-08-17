@@ -1,0 +1,55 @@
+{#
+  THE QUEENDOM — Product card override
+  ------------------------------------------------------------------
+  This overrides Twilight's default src/views/partials/product/card.twig.
+
+  ⚠️ Keep this the way developer overrides normally work in Twilight:
+  the `product` object below (url, image, name, price…) is passed in
+  automatically by whatever native section renders the product grid
+  (latest-products, featured-products, collection listing, etc.) —
+  don't change how it's called, only what's inside this file.
+
+  ⚠️ One field I could not verify without the scaffolded project: the
+  exact way Theme Raed exposes a product's *second* image for the
+  hover effect (commonly `product.images[1].url` or a dedicated
+  gallery field). I've guarded it with `is defined` so the card still
+  works perfectly with only one image — just confirm/adjust that one
+  line once you can see the real product object.
+#}
+
+<div class="qdm-card" data-product-id="{{ product.id }}">
+  <div class="qdm-card__visual">
+    <a href="{{ product.url }}" aria-label="{{ product.name }}">
+      <img class="qdm-card__img"
+           src="{{ product.image.url }}"
+           alt="{{ product.image.alt | default(product.name) }}"
+           loading="lazy" width="600" height="800">
+
+      {% if product.images is defined and product.images|length > 1 %}
+        <img class="qdm-card__img qdm-card__img--hover"
+             src="{{ product.images[1].url }}"
+             alt="" loading="lazy">
+      {% endif %}
+    </a>
+  </div>
+
+  <div class="qdm-card__body">
+    <a href="{{ product.url }}" class="qdm-card__title">{{ product.name }}</a>
+
+    <div class="qdm-card__price">
+      {% if product.sale_price and product.sale_price < product.price %}
+        <span>{{ product.sale_price | money }}</span>
+      {% else %}
+        <span>{{ product.price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.status == 'sale' or product.available %}
+      <salla-add-product-button class="qdm-card__add"
+        product-id="{{ product.id }}"
+        product-status="{{ product.status }}"
+        product-type="{{ product.type }}">
+      </salla-add-product-button>
+    {% endif %}
+  </div>
+</div>

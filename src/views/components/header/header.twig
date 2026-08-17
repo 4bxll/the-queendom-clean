@@ -5,22 +5,16 @@
   every page load) with a real Twig component. Nothing here is
   injected after the page renders — this IS the header.
 
-  ⚠️ ONE THING TO VERIFY: the top meta bar (English | Saudi Riyal |
-  email) is native Salla language/currency-switcher functionality.
-  I did not fabricate its markup. When you run `salla theme create`,
-  copy the language/currency switcher block from the official
-  header.twig / topbar partial that ships with Theme Raed into the
-  `qdm-header__topbar` region below, then only add the
-  `qdm-header__topbar` class around it for styling. Everything else
-  in this file (logo, icons, cart, account) is safe to use as-is.
+  Note on the top meta bar (English / Saudi Riyal / email): that row
+  is native Salla language-and-currency-switcher functionality. Copy
+  the actual switcher markup that ships inside the official header
+  files of Theme Raed into the topbar area below, then just add the
+  qdm-header__topbar class around it for styling. Everything else in
+  this file (logo, icons, cart, account) is safe to use as-is.
 #}
 
 <header class="qdm-header header" id="header">
   <div class="qdm-header__topbar">
-    {# --- native language / currency / email switcher goes here ---
-       keep whatever Theme Raed ships (often something like
-       {% include 'components.header.topbar' %} or similar) and just
-       wrap it with class="qdm-header__topbar" for the styling above. #}
     <span>{{ store.email }}</span>
   </div>
 
@@ -42,8 +36,8 @@
     </div>
 
     <a href="{{ '/' | url }}" class="qdm-header__logo" aria-label="{{ store.name }}">
-      {% if theme.settings.logo %}
-        <img src="{{ theme.settings.logo }}" alt="{{ store.name }}" width="160" height="42" loading="eager">
+      {% if theme.settings.get('logo') %}
+        <img src="{{ theme.settings.get('logo') }}" alt="{{ store.name }}" width="160" height="42" loading="eager">
       {% else %}
         <img src="{{ 'images/logo.svg' | asset }}" alt="{{ store.name }}" width="160" height="42" loading="eager">
       {% endif %}

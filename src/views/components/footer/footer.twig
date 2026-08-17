@@ -19,8 +19,8 @@
   </div>
 
   <a href="{{ '/' | url }}" class="qdm-footer__logo" aria-label="{{ store.name }}">
-    {% if theme.settings.logo %}
-      <img src="{{ theme.settings.logo }}" alt="{{ store.name }}" loading="lazy">
+    {% if theme.settings.get('logo') %}
+      <img src="{{ theme.settings.get('logo') }}" alt="{{ store.name }}" loading="lazy">
     {% else %}
       <img src="{{ 'images/logo.svg' | asset }}" alt="{{ store.name }}" loading="lazy">
     {% endif %}
@@ -53,7 +53,7 @@
     {% endif %}
   </div>
 
-  {# keep whatever native payment-methods / policy-links partial Theme Raed
-     ships here (e.g. {% include 'components.footer.links' %}) — just restyle
-     it with the .qdm-footer color rules above, don't rewrite its logic. #}
+  {# Keep whatever native payment-methods and policy-links block Theme
+     Raed ships in the footer — just restyle it with the qdm-footer
+     color rules above, don't rewrite its logic. #}
 </footer>
